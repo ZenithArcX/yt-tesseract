@@ -228,7 +228,6 @@ cargo clippy --all-targets --features server -- -D warnings
 ## Disclaimer
 
 This tool is intended for personal study, accessibility, note-taking, and indexing content you have permission to access. Please respect YouTube's Terms of Service and content creators' rights.
-
 ```
 
 ```
