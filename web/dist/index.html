@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YT Transcript — on-device YouTube transcript to Markdown/Text</title>
+<meta name="description" content="Convert YouTube captions to clean Markdown or text, entirely in your browser with Rust + WebAssembly. No server, no tracking.">
+<meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0e14;--card:#131824;--card2:#0e121b;--line:#263044;--fg:#e8edf6;--mut:#8a96ad;--acc:#8b6cff;--acc2:#2dd4ff;--ok:#4ade80;--err:#ff7b86}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;min-height:100vh;font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);
+background:radial-gradient(900px 520px at 12% -8%,#2a1f6a66,transparent),radial-gradient(760px 460px at 100% 0,#0b6b8a40,transparent),var(--bg);background-attachment:fixed}
+main{max-width:880px;margin:0 auto;padding:44px 18px 64px}
+h1{margin:0;font-size:clamp(26px,5vw,34px);letter-spacing:-.02em;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:6px 0 26px;color:var(--mut)}
+.card{background:linear-gradient(180deg,#161c2b,var(--card));border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 14px 40px #0008}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field>label,.lbl{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+input[type=text],input[type=url],select,textarea{width:100%;background:var(--card2);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font:inherit;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px #8b6cff33}
+textarea{min-height:140px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+.hint{font-size:13px;min-height:19px;color:var(--mut)}.hint.ok{color:var(--ok)}.hint.err{color:var(--err)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.row>.field{flex:1;min-width:150px;margin-bottom:0}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;color:var(--fg);cursor:pointer;user-select:none}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+details{border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin:16px 0}
+summary{cursor:pointer;color:var(--mut);font-weight:600}
+summary:hover{color:var(--fg)}
+details[open] summary{margin-bottom:10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:11px;padding:11px 20px;font:600 15px inherit;color:#fff;cursor:pointer;background:linear-gradient(90deg,var(--acc),#5b8cff);transition:transform .12s,filter .12s,opacity .12s}
+button:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.12)}
+button:disabled{opacity:.5;cursor:progress}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}
+#status{min-height:22px;margin-top:14px;color:var(--mut)}#status.err{color:var(--err)}
+#preview-wrap{margin-top:18px}
+pre{margin:6px 0 0;white-space:pre-wrap;word-break:break-word;max-height:52vh;overflow:auto;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:90px}
+footer{margin-top:22px;color:var(--mut);font-size:13px;text-align:center}
+@media (max-width:520px){.card{padding:16px}button{flex:1}}
+</style>
+</head>
+<body>
+<main>
+<h1>YT Transcript</h1>
+<p class="sub">YouTube captions → clean Markdown or text. Parsing and formatting run on-device in WebAssembly.</p>
+
+<section class="card" aria-label="Transcript tool">
+<div class="field">
+  <label for="url">YouTube URL or video ID</label>
+  <input id="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=… or youtu.be/… or 11-char ID" autofocus>
+  <div id="url-hint" class="hint" aria-live="polite"></div>
+</div>
+
+<div class="field">
+  <label for="relay">CORS relay / Worker base URL <span style="text-transform:none;letter-spacing:0">(optional, saved locally)</span></label>
+  <input id="relay" type="url" autocomplete="off" spellcheck="false" placeholder="https://your-worker.example.workers.dev  (called as ?url=<encoded target>)">
+</div>
+
+<div class="row">
+  <div class="field">
+    <label for="format">Format</label>
+    <select id="format"><option value="md" selected>md — Markdown</option><option value="txt">txt — Plain text</option></select>
+  </div>
+  <div class="field">
+    <label for="lang">Language</label>
+    <input id="lang" type="text" value="en" autocomplete="off" spellcheck="false">
+  </div>
+  <label class="chk"><input type="checkbox" id="timestamps"> Timestamps</label>
+  <label class="chk"><input type="checkbox" id="asr"> Prefer auto-captions</label>
+</div>
+
+<details id="paste">
+  <summary>Or paste raw caption XML / JSON3 (100% offline, no network)</summary>
+  <textarea id="raw" spellcheck="false" placeholder='<transcript><text start="0" dur="2">…</text></transcript>   or   {"events":[{"tStartMs":0,"segs":[{"utf8":"…"}]}]}'></textarea>
+</details>
+
+<div class="actions">
+  <button id="preview-btn" type="button">Preview</button>
+  <button id="download" type="button">Download</button>
+  <button id="copy" class="ghost" type="button">Copy</button>
+</div>
+<div id="status" role="status" aria-live="polite"></div>
+
+<div id="preview-wrap">
+  <div class="lbl">Live preview</div>
+  <pre id="preview" aria-label="Preview">Nothing yet — enter a link and press Preview.</pre>
+</div>
+</section>
+<footer>Static site · no server · nothing leaves your browser except the optional caption fetch.</footer>
+</main>
+
+<script type="module">
+import init, { validate_video_id, process_pasted, process_url, download_file } from './pkg/yt_transcript_web.js';
+
+const $ = (id) => document.getElementById(id);
+const RELAY_KEY = 'yt-transcript-relay';
+let ready = false, cache = null, busy = false;
+
+$('relay').value = localStorage.getItem(RELAY_KEY) || '';
+$('relay').addEventListener('input', () => localStorage.setItem(RELAY_KEY, $('relay').value.trim()));
+
+function setStatus(msg, isErr = false) { const s = $('status'); s.textContent = msg; s.className = isErr ? 'err' : ''; }
+const hasRaw = () => $('raw').value.trim().length > 0;
+const opts = () => ({
+  url: $('url').value, relay: $('relay').value.trim(), lang: $('lang').value.trim() || 'en',
+  asr: $('asr').checked, format: $('format').value, ts: $('timestamps').checked, raw: $('raw').value,
+});
+
+function checkUrl() {
+  const h = $('url-hint'), v = $('url').value;
+  if (!ready || !v.trim()) { h.textContent = ''; h.className = 'hint'; return; }
+  try { h.textContent = '✓ video id ' + validate_video_id(v); h.className = 'hint ok'; }
+  catch (e) { h.textContent = String(e); h.className = 'hint err'; }
+}
+
+async function generate() {
+  const o = opts(), key = JSON.stringify(o);
+  if (cache && cache.key === key) return cache.out;
+  const json = hasRaw()
+    ? process_pasted(o.raw, o.url, o.format, o.ts)
+    : await process_url(o.url, o.relay, o.lang, o.asr, o.format, o.ts);
+  const out = JSON.parse(json);
+  cache = { key, out };
+  return out;
+}
+
+async function run(action) {
+  if (!ready || busy) return;
+  busy = true; document.querySelectorAll('button').forEach(b => b.disabled = true);
+  setStatus(hasRaw() ? 'Parsing…' : 'Fetching captions…');
+  try {
+    const out = await generate();
+    $('preview').textContent = out.content;
+    setStatus('');
+    if (action) await action(out);
+  } catch (e) {
+    setStatus(String(e), true);
+  } finally {
+    busy = false; document.querySelectorAll('button').forEach(b => b.disabled = false);
+  }
+}
+
+$('preview-btn').onclick = () => run();
+$('download').onclick = () => run((out) => { download_file(out.filename, out.content); setStatus('Saved ' + out.filename); });
+$('copy').onclick = () => run(async (out) => { await navigator.clipboard.writeText(out.content); setStatus('Copied to clipboard.'); });
+$('url').addEventListener('input', checkUrl);
+$('url').addEventListener('keydown', (e) => { if (e.key === 'Enter') run(); });
+// Pasted captions are processed offline, so options can refresh the preview instantly.
+for (const id of ['format', 'timestamps']) $(id).addEventListener('change', () => { if (hasRaw() && cache) run(); });
+
+try { await init(); ready = true; checkUrl(); }
+catch (e) { setStatus('Failed to load the WebAssembly module: ' + e, true); }
+</script>
+</body>
+</html>

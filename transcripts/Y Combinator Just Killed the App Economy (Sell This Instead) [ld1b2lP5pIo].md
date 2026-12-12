@@ -1,0 +1,182 @@
+# Y Combinator Just Killed the App Economy (Sell This Instead)
+
+- **Title:** Y Combinator Just Killed the App Economy (Sell This Instead)
+- **Channel:** views by rudraksh
+- **Video ID:** ld1b2lP5pIo
+- **URL:** https://www.youtube.com/watch?v=ld1b2lP5pIo
+- **Language:** en
+
+- [00:00] If I wanted to make my first crore in
+- [00:02] the next 12 months, I'd stop building
+- [00:05] apps. Sequoia, one of Silicon Valley's
+- [00:07] biggest investors, [music]
+- [00:09] says the next trillion dollar company
+- [00:11] will be a software company that looks
+- [00:14] like a service business from the
+- [00:15] outside.
+- [00:16] And Y Combinator wanted to fund exactly
+- [00:19] that. [music]
+- [00:20] >> So the prediction was that the next
+- [00:21] trillion dollar company will be uh uh
+- [00:25] a software company that masquerades as a
+- [00:28] service business.
+- [00:29] >> So what should you build instead?
+- [00:31] If you've ever spent months on an app
+- [00:33] that nobody [music] downloaded, you know
+- [00:35] what that costs. I read Sequoia's essay,
+- [00:38] [music] YC's list, and the numbers
+- [00:40] behind the startup everyone keeps
+- [00:42] quoting, [music] and they're mostly
+- [00:44] right.
+- [00:45] That startup story has a catch almost
+- [00:47] every video skips though, [music]
+- [00:49] and we'll come back to that.
+- [00:50] The whole idea comes from a strange bit
+- [00:52] of maths about where the money goes.
+- [00:55] Sequoia says that for every dollar
+- [00:57] companies spend on software, they spend
+- [00:59] [music] six on services.
+- [01:02] >> Typically across the board, a 1 to 6
+- [01:04] dollar ratio um between how much you
+- [01:07] spend on tool relative to how much you
+- [01:09] spend on the service.
+- [01:10] >> Its example is simple. A business might
+- [01:13] pay $10,000 a year for accounting
+- [01:15] software, and then 120,000 for the
+- [01:18] accountant who actually uses it.
+- [01:20] The software is the cheap [music] part,
+- [01:22] the human isn't.
+- [01:24] Most of the money goes to the person who
+- [01:26] gets the job done. That's why YC wrote
+- [01:28] about AI native agencies in its spring
+- [01:31] list. Its point was that if AI can do
+- [01:34] most of the work, a small team can sell
+- [01:37] the finished result instead of the tool
+- [01:39] at 100 times the price and [music] still
+- [01:42] keep profits like a software company.
+- [01:44] >> That's why agencies of the future will
+- [01:46] look more like software companies
+- [01:48] [music]
+- [01:48] with software margin.
+- [01:50] >> To be fair, YC has since dropped that
+- [01:53] idea from its newest list, [music] so it
+- [01:55] isn't pushing it anymore. Sequoia's
+- [01:57] essay is still the bigger sign. The
+- [02:00] everyone uses is a company called
+- [02:02] Bustle, which finds copycat stores
+- [02:04] selling fake versions of a brand's
+- [02:06] products. Its [music] founder, Oliver
+- [02:08] Brocato, first built it as a tool. He
+- [02:11] told Starter Story that about 30 [music]
+- [02:13] brands tried the beta and none of them
+- [02:16] really used it.
+- [02:17] >> I beta tested this with about 30
+- [02:19] different brands and I found that none
+- [02:22] of them actually used the tool.
+- [02:24] >> So he changed what he sold.
+- [02:27] >> And so I said, instead of giving them
+- [02:29] the tool, let's give them the desired
+- [02:32] outcome.
+- [02:33] >> Bustle's AI now scans the internet. A
+- [02:35] team of people gets the fake listings
+- [02:37] removed and the brand just gets the
+- [02:39] result. [music] By his own numbers, it
+- [02:42] grew from nothing to about $600,000 a
+- [02:45] month in under [music] two years.
+- [02:47] Meanwhile, apps are getting cheap to
+- [02:49] make. You'd think building the app is
+- [02:51] the hard part. Actually, that's the part
+- [02:54] AI is eating first. Two weeks ago,
+- [02:56] Anthropic let people turn something they
+- [02:58] built while chatting with Claude into an
+- [03:01] app on their Mac or Windows computer on
+- [03:03] every plan. If anyone can make an app in
+- [03:06] an afternoon, the app itself isn't worth
+- [03:09] much and the risk is that your clever
+- [03:11] idea gets copied by next week. [music]
+- [03:13] For India, this cuts both ways.
+- [03:16] We're the world's back office.
+- [03:18] NASSCOM says India's tech industry made
+- [03:20] about $315 billion in the last financial
+- [03:24] year and roughly 6 million people work
+- [03:27] in it.
+- [03:28] Most of that business was built on
+- [03:30] selling hours [music] and AI is
+- [03:32] shrinking hours. Infosys cut its growth
+- [03:35] forecast for this year to between 1 and
+- [03:37] 2%. [music]
+- [03:39] >> So we believe there will be 2 to 3%
+- [03:41] deflation at an overall level
+- [03:43] because of AI.
+- [03:45] >> That's a real threat to how the big
+- [03:47] firms [music] make money.
+- [03:49] But the same shift could help a small
+- [03:51] team, which is exciting.
+- [03:53] A 5-person company in Pune or Jaipur can
+- [03:56] now do work that used to need 50 [music]
+- [03:58] people as long as it sells the finished
+- [04:00] job.
+- [04:01] Peak 15, the firm that used to be
+- [04:03] Sequoia's arm in India, put money into
+- [04:06] an AI insurance company called Harper
+- [04:08] this year. [music] And this week, a
+- [04:10] startup started by BITS Pilani
+- [04:12] graduates, Hesper AI, said it raised 1.5
+- [04:16] million dollars to review insurance
+- [04:18] claims with AI. If I were picking what
+- [04:20] to sell, [music] I'd use four simple
+- [04:22] tests. First, our company is already
+- [04:25] paying a person to do this today.
+- [04:28] If nobody pays for it now, AI won't
+- [04:30] change that. [music]
+- [04:31] Second, does it repeat every month or
+- [04:34] every quarter, like bookkeeping or tax
+- [04:36] filing? So one [music] client pays you
+- [04:38] again and again.
+- [04:40] Third, is a mistake expensive?
+- [04:43] Work that a business can't skip [music]
+- [04:45] even in a bad year is safer than work it
+- [04:47] cuts first. And fourth, [music]
+- [04:50] can AI do most of the job while you
+- [04:52] check the result and put your name on
+- [04:53] it?
+- [04:54] Think back to the catch I mentioned at
+- [04:56] the start. You'll want it before you
+- [04:58] quit your job. Bus stem makes about
+- [05:00] 600,000 dollars a month, but it has more
+- [05:03] than 50 people. That's roughly 144,000
+- [05:07] dollars of yearly revenue per person,
+- [05:10] which is a good agency, not a magic
+- [05:12] software company. And the reason is that
+- [05:14] a team of real people still removes the
+- [05:17] fake listings.
+- [05:18] >> If revenue scales just in line with the
+- [05:20] number of humans you add, you'll have
+- [05:22] major problem.
+- [05:23] >> One investor, JC Bar de Stefano, points
+- [05:26] out that service businesses usually keep
+- [05:28] 30 to 40% of what they earn as profit,
+- [05:31] while software companies keep 70 to 85.
+- [05:35] And clients pay partly so there's a
+- [05:37] human to blame if something goes wrong,
+- [05:39] which AI can't take on for you.
+- [05:42] My take is that for one person in India
+- [05:44] with real skills in accounting, tax
+- [05:46] rules, marketing, or law, this beats
+- [05:49] building another app nobody downloads.
+- [05:51] [music] You'd begin with something
+- [05:53] people already pay for, and the money
+- [05:55] comes in from month one. Just don't
+- [05:57] expect software profits, or you might
+- [05:59] fail for the wrong reasons. [music]
+- [06:01] You're building a service business that
+- [06:03] runs on AI. And the hard part, finding
+- [06:06] clients who need the result now, doesn'
+- [06:09] get any easier. Imagine where this goes
+- [06:12] in five years. The tool keeps getting
+- [06:15] cheaper every month. The person who
+- [06:17] takes responsibility for the result
+- [06:19] doesn't. If you could sell one finished
+- [06:22] job with AI tomorrow, [music] what would
+- [06:24] it be?
+- [06:25] Tell me in the comments.
